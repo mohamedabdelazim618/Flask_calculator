@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Calculator</h1>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="num1">First Number</label>
+                <input type="number" id="num1" name="num1" step="any" placeholder="Enter first number" required
+                    value="{{ request.form.get('num1', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="num2">Second Number</label>
+                <input type="number" id="num2" name="num2" step="any" placeholder="Enter second number" required
+                    value="{{ request.form.get('num2', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="operation">Operation</label>
+                <select id="operation" name="operation" required>
+                    <option value="">-- Select Operation --</option>
+                    <option value="add" {% if request.form.get('operation')=='add' %}selected{% endif %}>Add (+)
+                    </option>
+                    <option value="subtract" {% if request.form.get('operation')=='subtract' %}selected{% endif %}>
+                        Subtract (-)</option>
+                    <option value="multiply" {% if request.form.get('operation')=='multiply' %}selected{% endif %}>
+                        Multiply (×)</option>
+                    <option value="divide" {% if request.form.get('operation')=='divide' %}selected{% endif %}>Divide
+                        (÷)</option>
+                </select>
+            </div>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if result is not none %}
+        <div class="result-section">
+            <div class="result-label">Result:</div>
+            <div class="result-value">{{ result }}</div>
+        </div>
+        {% endif %}
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </div>
+    </div>
+</body>
+
+</html>
